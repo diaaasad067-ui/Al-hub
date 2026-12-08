@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>AI Hub · مركز الذكاء الاصطناعي</title>
+<meta name="claude:search" content="A bilingual English and Arabic website about artificial intelligence. Visitors switch language with one button and read core AI concepts, real-world uses, practical prompting tips, responsible AI principles and a short FAQ. Clean, modern, light and dark themes. Similar to an AI learning hub or explainer site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fc;--card:#fff;--ink:#12141f;--mut:#5b6075;--line:#e3e6f0;--ac:#5b4bff;--ac2:#00b8d9;--ac-ink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--card:#171a2e;--ink:#eef0fb;--mut:#9ea4c4;--line:#262a45;--ac:#8b7dff;--ac2:#35d0ee;--ac-ink:#0e1020}}
+:root[data-theme="dark"]{--bg:#0e1020;--card:#171a2e;--ink:#eef0fb;--mut:#9ea4c4;--line:#262a45;--ac:#8b7dff;--ac2:#35d0ee;--ac-ink:#0e1020}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,"Segoe UI",system-ui,sans-serif}
+html[lang=ar] body{font-family:Cairo,"Segoe UI",Tahoma,system-ui,sans-serif}
+html[lang=en] .ar,html[lang=ar] .en{display:none!important}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1060px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 20px}
+.logo{font-weight:800;font-size:1.15rem;margin-inline-end:auto}
+.logo b{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:16px;overflow-x:auto}
+nav a{color:var(--mut);text-decoration:none;font-size:.9rem;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px}
+.lang{background:var(--ac);color:var(--ac-ink);border:0;font-weight:600}
+main{max-width:1060px;margin:auto;padding:0 20px}
+.hero{padding:72px 0 48px;text-align:center}
+.tag{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 14px;font-size:.85rem;color:var(--mut)}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.2;margin:18px 0 14px;font-weight:800}
+h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:640px;margin:0 auto 26px;color:var(--mut);font-size:1.1rem}
+.cta{display:inline-block;background:var(--ac);color:var(--ac-ink);padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:600}
+section{padding:44px 0}
+h2{font-size:1.7rem;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:8px 0 6px;font-size:1.05rem}
+.card p{margin:0;color:var(--mut);font-size:.95rem}
+.ic{font-size:1.6rem}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ac);color:var(--ac-ink);font-weight:700;font-size:.9rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mut);margin:10px 0 0}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--mut);padding:28px 20px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="logo">🧠 <b>AI Hub</b></div>
+<nav>
+<a href="#concepts"><span class="en">Concepts</span><span class="ar">المفاهيم</span></a>
+<a href="#uses"><span class="en">Uses</span><span class="ar">الاستخدامات</span></a>
+<a href="#tips"><span class="en">Tips</span><span class="ar">نصائح</span></a>
+<a href="#ethics"><span class="en">Responsible AI</span><span class="ar">الذكاء المسؤول</span></a>
+<a href="#faq"><span class="en">FAQ</span><span class="ar">أسئلة</span></a>
+</nav>
+<button id="theme" aria-label="Theme">🌓</button>
+<button class="lang" id="lang"><span class="en">العربية</span><span class="ar">English</span></button>
+</div></header>
+
+<main>
+<div class="hero">
+<span class="tag"><span class="en">Artificial Intelligence, explained simply</span><span class="ar">الذكاء الاصطناعي بشكل مبسّط</span></span>
+<h1><span class="en">Understand AI. <span>Use it wisely.</span></span><span class="ar">افهم الذكاء الاصطناعي. <span>واستخدمه بذكاء.</span></span></h1>
+<p class="lead"><span class="en">A clear guide to how AI works, where it helps, and how to get better results from it every day.</span><span class="ar">دليل واضح يشرح كيف يعمل الذكاء الاصطناعي، وأين يفيدك، وكيف تحصل على نتائج أفضل منه كل يوم.</span></p>
+<a class="cta" href="#concepts"><span class="en">Start learning</span><span class="ar">ابدأ التعلّم</span></a>
+</div>
+
+<section id="concepts">
+<h2><span class="en">Core concepts</span><span class="ar">المفاهيم الأساسية</span></h2>
+<p class="sub"><span class="en">The four terms you will hear most often.</span><span class="ar">أكثر أربعة مصطلحات ستسمعها.</span></p>
+<div class="grid">
+<div class="card"><div class="ic">📊</div><h3><span class="en">Machine Learning (ML)</span><span class="ar">تعلّم الآلة (ML)</span></h3><p><span class="en">Systems that learn patterns from data instead of following hand-written rules.</span><span class="ar">أنظمة تتعلم الأنماط من البيانات بدل اتباع قواعد مكتوبة يدويًا.</span></p></div>
+<div class="card"><div class="ic">🕸️</div><h3><span class="en">Deep Learning</span><span class="ar">التعلّم العميق</span></h3><p><span class="en">Multi-layer neural networks that power image, speech and language understanding.</span><span class="ar">شبكات عصبية متعددة الطبقات تدعم فهم الصور والكلام واللغة.</span></p></div>
+<div class="card"><div class="ic">💬</div><h3><span class="en">Large Language Models (LLMs)</span><span class="ar">النماذج اللغوية الكبيرة (LLMs)</span></h3><p><span class="en">Models trained on huge text collections to understand and write human language.</span><span class="ar">نماذج مدرَّبة على كمّ هائل من النصوص لفهم اللغة البشرية وكتابتها.</span></p></div>
+<div class="card"><div class="ic">🎨</div><h3><span class="en">Generative AI</span><span class="ar">الذكاء الاصطناعي التوليدي</span></h3><p><span class="en">AI that creates new content: text, images, code, audio and video.</span><span class="ar">ذكاء اصطناعي ينشئ محتوى جديدًا: نصوص وصور وأكواد وصوت وفيديو.</span></p></div>
+</div>
+</section>
+
+<section id="uses">
+<h2><span class="en">Where AI is used</span><span class="ar">أين يُستخدم الذكاء الاصطناعي</span></h2>
+<p class="sub"><span class="en">Real fields already changing because of AI.</span><span class="ar">مجالات حقيقية تتغيّر بالفعل بفضله.</span></p>
+<div class="grid">
+<div class="card"><div class="ic">🏥</div><h3><span class="en">Healthcare</span><span class="ar">الرعاية الصحية</span></h3><p><span class="en">Supports image analysis and early detection, always with a doctor in charge.</span><span class="ar">يساعد في تحليل الصور والكشف المبكر، بإشراف الطبيب دائمًا.</span></p></div>
+<div class="card"><div class="ic">🎓</div><h3><span class="en">Education</span><span class="ar">التعليم</span></h3><p><span class="en">Personal explanations, practice questions and language learning.</span><span class="ar">شرح مخصص وأسئلة تدريب وتعلّم اللغات.</span></p></div>
+<div class="card"><div class="ic">💼</div><h3><span class="en">Business</span><span class="ar">الأعمال</span></h3><p><span class="en">Customer support, reports, forecasting and automation.</span><span class="ar">خدمة العملاء والتقارير والتنبؤ والأتمتة.</span></p></div>
+<div class="card"><div class="ic">💻</div><h3><span class="en">Software</span><span class="ar">البرمجة</span></h3><p><span class="en">Writing, explaining and debugging code faster.</span><span class="ar">كتابة الكود وشرحه وإصلاح أخطائه بسرعة أكبر.</span></p></div>
+<div class="card"><div class="ic">🔬</div><h3><span class="en">Research</span><span class="ar">البحث العلمي</span></h3><p><span class="en">Summarizing papers, finding patterns and generating hypotheses.</span><span class="ar">تلخيص الأبحاث واكتشاف الأنماط واقتراح الفرضيات.</span></p></div>
+<div class="card"><div class="ic">🌍</div><h3><span class="en">Translation</span><span class="ar">الترجمة</span></h3><p><span class="en">Fast, natural translation between languages, including Arabic and English.</span><span class="ar">ترجمة سريعة وطبيعية بين اللغات، ومنها العربية والإنجليزية.</span></p></div>
+</div>
+</section>
+
+<section id="tips">
+<h2><span class="en">Practical tips for better results</span><span class="ar">نصائح عملية لنتائج أفضل</span></h2>
+<p class="sub"><span class="en">Six habits that make any AI tool more useful.</span><span class="ar">ست عادات تجعل أي أداة ذكاء اصطناعي أكثر فائدة.</span></p>
+<div class="grid">
+<div class="card"><span class="num">1</span><h3><span class="en">Be specific</span><span class="ar">كن محددًا</span></h3><p><span class="en">Say exactly what you want, for whom, and how long it should be.</span><span class="ar">اذكر بالضبط ما تريده، ولمن، وما الطول المطلوب.</span></p></div>
+<div class="card"><span class="num">2</span><h3><span class="en">Give context</span><span class="ar">أعطِ سياقًا</span></h3><p><span class="en">Share background, goal and audience so the answer fits your situation.</span><span class="ar">اشرح الخلفية والهدف والجمهور ليناسب الرد وضعك.</span></p></div>
+<div class="card"><span class="num">3</span><h3><span class="en">Set role and format</span><span class="ar">حدّد الدور والشكل</span></h3><p><span class="en">Ask for a table, steps or bullet points, and name the tone you need.</span><span class="ar">اطلب جدولًا أو خطوات أو نقاطًا، وحدّد الأسلوب المطلوب.</span></p></div>
+<div class="card"><span class="num">4</span><h3><span class="en">Iterate</span><span class="ar">كرّر وحسّن</span></h3><p><span class="en">Treat the first answer as a draft and refine it with follow-up requests.</span><span class="ar">اعتبر أول رد مسودة، وحسّنه بطلبات متابعة.</span></p></div>
+<div class="card"><span class="num">5</span><h3><span class="en">Verify facts</span><span class="ar">تحقّق من المعلومات</span></h3><p><span class="en">AI can sound confident and still be wrong. Check numbers, names and sources.</span><span class="ar">قد يبدو الذكاء الاصطناعي واثقًا وهو مخطئ. راجع الأرقام والأسماء والمصادر.</span></p></div>
+<div class="card"><span class="num">6</span><h3><span class="en">Protect your privacy</span><span class="ar">احمِ خصوصيتك</span></h3><p><span class="en">Never paste passwords, ID numbers or sensitive client data.</span><span class="ar">لا تلصق كلمات مرور أو أرقام هوية أو بيانات عملاء حساسة.</span></p></div>
+</div>
+</section>
+
+<section id="ethics">
+<h2><span class="en">Responsible AI</span><span class="ar">الذكاء الاصطناعي المسؤول</span></h2>
+<p class="sub"><span class="en">Powerful tools need careful use.</span><span class="ar">الأدوات القوية تحتاج استخدامًا حذرًا.</span></p>
+<div class="grid">
+<div class="card"><div class="ic">⚖️</div><h3><span class="en">Fairness</span><span class="ar">العدالة</span></h3><p><span class="en">Models can inherit bias from their data. Test outputs for unfair patterns.</span><span class="ar">قد ترث النماذج التحيّز من بياناتها. اختبر المخرجات بحثًا عن أنماط غير عادلة.</span></p></div>
+<div class="card"><div class="ic">🔒</div><h3><span class="en">Privacy</span><span class="ar">الخصوصية</span></h3><p><span class="en">Collect only the data you need and protect it.</span><span class="ar">اجمع البيانات اللازمة فقط واحمِها.</span></p></div>
+<div class="card"><div class="ic">🔍</div><h3><span class="en">Transparency</span><span class="ar">الشفافية</span></h3><p><span class="en">Be open when content or decisions involve AI.</span><span class="ar">كن واضحًا حين يدخل الذكاء الاصطناعي في المحتوى أو القرارات.</span></p></div>
+<div class="card"><div class="ic">🧑‍⚖️</div><h3><span class="en">Human oversight</span><span class="ar">الإشراف البشري</span></h3><p><span class="en">Keep a person responsible for important decisions.</span><span class="ar">أبقِ إنسانًا مسؤولًا عن القرارات المهمة.</span></p></div>
+</div>
+</section>
+
+<section id="faq">
+<h2><span class="en">Frequently asked questions</span><span class="ar">الأسئلة الشائعة</span></h2>
+<p class="sub"></p>
+<details><summary><span class="en">Will AI replace my job?</span><span class="ar">هل سيحل الذكاء الاصطناعي مكان وظيفتي؟</span></summary><p><span class="en">AI mostly changes tasks rather than whole jobs. People who learn to work with it tend to gain an advantage.</span><span class="ar">الذكاء الاصطناعي يغيّر المهام أكثر مما يلغي الوظائف كاملة. ومن يتعلم العمل معه يكتسب ميزة.</span></p></details>
+<details><summary><span class="en">Is AI always correct?</span><span class="ar">هل الذكاء الاصطناعي دائمًا صحيح؟</span></summary><p><span class="en">No. It can make mistakes or invent details, so verify anything important.</span><span class="ar">لا. قد يخطئ أو يختلق تفاصيل، لذلك تحقّق من أي معلومة مهمة.</span></p></details>
+<details><summary><span class="en">How do I start learning AI?</span><span class="ar">كيف أبدأ تعلّم الذكاء الاصطناعي؟</span></summary><p><span class="en">Start by using AI tools daily, then learn basic Python and the ideas behind machine learning.</span><span class="ar">ابدأ باستخدام أدوات الذكاء الاصطناعي يوميًا، ثم تعلّم أساسيات بايثون وأفكار تعلّم الآلة.</span></p></details>
+</section>
+</main>
+<footer><span class="en">© AI Hub · Learn, build and use AI responsibly.</span><span class="ar">© مركز الذكاء الاصطناعي · تعلّم وابنِ واستخدم الذكاء الاصطناعي بمسؤولية.</span></footer>
+
+<script>
+(function(){
+var d=document.documentElement;
+function setLang(l){d.lang=l;d.dir=l==="ar"?"rtl":"ltr";try{localStorage.setItem("aihub-lang",l)}catch(e){}}
+var saved=null;try{saved=localStorage.getItem("aihub-lang")}catch(e){}
+if(saved==="ar"||saved==="en")setLang(saved);
+else if((navigator.language||"").toLowerCase().indexOf("ar")===0)setLang("ar");
+document.getElementById("lang").onclick=function(){setLang(d.lang==="en"?"ar":"en")};
+document.getElementById("theme").onclick=function(){
+var dark=d.getAttribute("data-theme")?d.getAttribute("data-theme")==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+d.setAttribute("data-theme",dark?"light":"dark")};
+})();
+</script>
+</body>
+</html>
